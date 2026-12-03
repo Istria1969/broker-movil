@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BROKER">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="icon" href="icono.png">
+<link rel="manifest" href="manifest.json">
+<title>BROKER</title>
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#14181c;--mut:#5d6873;--line:#dde2e6;--top:#0d0f11;--g:#0b7a3b;--gl:#3ad07a;--r:#c81d12;--rl:#ff5a4e;--blue:#175ca0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+header{background:var(--top);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 18px 14px}
+.big{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
+.pl{font-weight:700;margin-top:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.disp{margin-top:10px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.disp small{flex-basis:100%}
+.disp small{color:#9aa4ad;font-size:12px;font-weight:700;letter-spacing:.3px}
+.disp b{font-size:22px;color:var(--gl);white-space:nowrap}
+.sub{color:#9aa4ad;font-size:13px}
+.st{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.pill{border:1px solid #39424a;background:transparent;color:#d6dde3;border-radius:99px;padding:7px 12px;font-size:13px;min-height:36px}
+.pill.on{background:var(--gl);border-color:var(--gl);color:#05210f;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:#9aa4ad;display:inline-block;margin-right:6px}
+.dot.ok{background:var(--gl)}.dot.ko{background:var(--rl)}
+main{padding:14px 12px calc(90px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+h2{font-size:19px;margin:18px 4px 8px}
+.note{color:var(--mut);font-size:14px;margin:4px 4px 10px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px #0000000f}
+.ct{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ct b{font-size:17px}
+.tk{color:var(--mut);font-size:13px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;letter-spacing:.3px}
+.COMPRAR{background:#d7f5e3;color:var(--g)}.VIGILAR{background:#fff1cc;color:#7a5600}.NEUTRAL{background:#e8ecef;color:#4a535b}.VENDER{background:#fde0dc;color:var(--r)}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.ord{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0;font-size:15px}
+.ord .num{font-weight:700}
+svg.sp{width:100%;height:64px;display:block;margin-top:8px}
+.why{color:var(--mut);font-size:14px;margin:6px 0 0;padding-left:18px}
+.btn{border:0;border-radius:12px;min-height:46px;padding:10px 16px;font-weight:700;width:100%;margin-top:10px;background:#e3e8ec;color:var(--ink)}
+.btn.buy{background:var(--g);color:#fff}.btn.sell{background:var(--r);color:#fff}.btn.blue{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.list .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 4px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit}
+.list .it:last-child{border-bottom:0}
+.nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+input[type=search],input[type=number]{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:14px;min-height:38px;color:var(--ink)}
+.chip.on{background:var(--top);color:#fff;border-color:var(--top)}
+.bar{height:10px;background:#e8ecef;border-radius:5px;position:relative;margin:8px 0 4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:5px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{border:0;background:none;padding:10px 0 12px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px}
+nav button.on{color:var(--ink);font-weight:800}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.open{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+.qty{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center;margin-top:8px}
+.qty button{height:48px;border-radius:12px;border:0;background:#dfe5ea;font-size:22px;font-weight:700;color:var(--ink)}
+.qty input{text-align:center;font-weight:800;font-size:20px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#14181c;color:#fff;padding:12px 14px;border-radius:12px;z-index:20;display:none;max-width:696px;margin:0 auto}
+.toast.show{display:block}
+.empty{color:var(--mut);text-align:center;padding:18px 8px}
+.off{background:#fff4f2;border:1px solid #f3c5bf;color:#7a1a12}
+footer{color:var(--mut);font-size:12px;text-align:center;margin:20px 8px}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0f11;--card:#181c20;--ink:#eef1f3;--mut:#9aa4ad;--line:#2a3036;--g:#3ad07a;--r:#ff6b5e}
+ header{border-bottom:1px solid #22282d}nav,.chip,input[type=search],input[type=number]{background:#181c20}.chip.on{background:#eef1f3;color:#0d0f11}
+ .btn{background:#262c31}.btn.buy{background:#0b7a3b}.btn.sell{background:#b3261b}.qty button{background:#262c31}.bar{background:#262c31}
+ .COMPRAR{background:#0f3a22;color:#5fe39a}.VIGILAR{background:#3a3110;color:#ffd666}.NEUTRAL{background:#262c31;color:#b7c0c8}.VENDER{background:#3e1612;color:#ff8a80}.off{background:#2a1513;border-color:#5a2520;color:#ffb4ab}}
+</style>
+</head>
+<body>
+<header>
+ <div class="sub">Valor de mi cartera</div>
+ <div class="big" id="total">—</div>
+ <div class="pl" id="pl"></div>
+ <div class="disp"><small>DISPONIBLE PARA INVERTIR</small><b id="disp">—</b><span class="sub" id="cash"></span></div>
+ <div class="st">
+  <span class="sub"><span class="dot" id="dot"></span><span id="estado">Cargando precios…</span></span>
+ </div>
+ <div class="st">
+  <button class="pill" id="bVivo">IBKR: no</button>
+  <button class="pill" id="bAct">Actualizar precios</button>
+  <span class="sub" id="ib"></span>
+ </div>
+</header>
+<main id="main"><div class="card empty">Cargando…</div></main>
+<nav id="nav">
+ <button data-v="hoy" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Las 5 de hoy</button>
+ <button data-v="sen"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Señales</button>
+ <button data-v="car"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2"/></svg>Mi cartera</button>
+ <button data-v="sec"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Sectores</button>
+</nav>
+<div class="sheet" id="sheet"><div id="sh"></div></div>
+<div class="toast" id="toast"></div>
+<script id="pc" type="application/json">{"cash":6064.108227498619,"fx":1.15,"pos":[{"t":"SONY","n":"Sony","q":80,"px":27.12,"stop":26.475714285714286,"tgt":28.086428571428574,"d":"2026-12-02 13:35","dd":"2026-12-01 16:00"},{"t":"AAPL","n":"Apple","q":6,"px":351.19,"stop":344.4214285714286,"tgt":361.34285714285716,"d":"2026-12-02 13:35","dd":"2026-12-01 16:00"}],"pend":[{"t":"VZ","n":"Verizon","q":46,"lim":46.676,"stop":46.08314285714286,"tgt":47.565285714285714,"d":"2026-12-02 13:35","dd":"2026-12-01 16:00"},{"t":"TM","n":"Toyota","q":10,"lim":212.08200000000002,"stop":207.16628571428575,"tgt":219.45557142857143,"d":"2026-12-02 13:35","dd":"2026-12-01 16:00"},{"t":"HD","n":"Home Depot","q":6,"lim":351.84142857142854,"stop":344.96428571428567,"tgt":362.15714285714284,"d":"2026-12-02 13:35","dd":"2026-12-01 16:00"}],"hist":[{"d":"2026-12-02 13:35","op":"Compra","t":"AAPL","n":"Apple","q":6,"px":351.19,"bp":351.19,"e":-1939.2048591938155,"pl":null,"pc":null},{"d":"2026-12-02 13:35","op":"Compra","t":"SONY","n":"Sony","q":80,"px":27.12,"bp":27.12,"e":-1996.6869133075647,"pl":null,"pc":null}]}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=2)=>Number(v).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const eur=v=>nf(v)+' €', usd=v=>'$'+nf(v);
+const eurs=v=>(v>0?'+':'')+eur(v);
+const pct=v=>(v>0?'+':'')+nf(v*100,1)+' %';
+const cls=v=>v>0?'pos':v<0?'neg':'';
+const qs=new URLSearchParams(location.search);
+const CAP=10000,SK='broker-cartera';
+const NOTAS={'Semiconductores':'Motor de la IA: caídas bruscas y rebotes violentos. Más riesgo y más oportunidad.','Tecnología':'Software e infraestructura para IA. Sensible a tipos de interés y resultados.','Financiero':'Bancos, pagos y aseguradoras. Se mueven con los tipos y la salud del crédito.','Salud':'Defensivo. Las farmacéuticas saltan con ensayos, aprobaciones y precios.','Industria':'Ciclo económico, defensa y electrificación de redes y centros de datos.','Consumo discrecional':'Depende del gasto de las familias; diciembre trae la campaña navideña.','Consumo básico':'Defensivo y poco volátil. Suele aguantar cuando el mercado cae.','Comunicación':'Publicidad digital, streaming y telecos.','Energía':'Sigue al precio del petróleo y del gas.','Materiales':'Metales y gases industriales, ligados a China y al ciclo.','Utilities':'Defensivo, sensible a los tipos; impulsado por la demanda eléctrica de la IA.','Inmobiliario':'Muy sensible a los tipos de interés.'};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const PC=JSON.parse(document.getElementById('pc').textContent);
+let RAW=null,A=null,S=null,IBM=false,ULT='';
+function nuevo(){return{cash:CAP,fx:1.15,pos:[],pend:[],hist:[]}}
+function cargarS(){try{const j=JSON.parse(localStorage.getItem(SK));if(j&&typeof j.cash==='number')return{cash:j.cash,fx:j.fx||1.15,pos:j.pos||[],pend:j.pend||[],hist:j.hist||[]}}catch(e){}return null}
+function guardarS(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
+try{IBM=localStorage.getItem('broker-ib')==='1'}catch(e){}
+function hoy(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+const FX=()=>A&&A.fx?A.fx:S.fx;
+function analizar(data){
+ const gen=Date.parse(String(data.generado).slice(0,10)+'T00:00:00Z');const lista=[];
+ for(const o of data.empresas){
+  const c=o.c.map(Number).slice().reverse(),n=c.length;
+  const age=(gen-Date.parse(o.d+'T00:00:00Z'))/864e5;if(n<15||age>7)continue;
+  const last=c[n-1],ch=[];for(let i=1;i<n;i++)ch.push(c[i]-c[i-1]);const l14=ch.slice(-14);
+  const atr=avg(l14.map(Math.abs)),g=avg(l14.map(x=>Math.max(x,0))),l=avg(l14.map(x=>Math.max(-x,0)));
+  const rsi=l===0?100:100-100/(1+g/l),s10=avg(c.slice(-10)),s20=avg(c.slice(-20)),r20=last/c[Math.max(0,n-21)]-1;
+  const tr=last>s20&&s10>s20?1:last<s20&&s10<s20?-1:0;
+  const r={t:o.t,n:o.n,s:o.s,p:o.p,d:o.d,c,close:last,last,atr,rsi,s10,s20,r20,tr,score:0,sig:'',why:[],entry:0,stop:0,t1:0};
+  if(o.lp){r.last=+o.lp;r.d=o.lt}lista.push(r)}
+ const sec={};for(const r of lista)(sec[r.s]=sec[r.s]||[]).push(r);
+ const all=avg(lista.map(r=>r.r20));
+ const ss=Object.entries(sec).map(([s,a])=>({s,n:a.length,r:avg(a.map(x=>x.r20)),up:a.filter(x=>x.tr>0).length/a.length,nota:NOTAS[s]||''})).sort((a,b)=>b.r-a.r);
+ const sm={};for(const x of ss)sm[x.s]=x.r;
+ const FP=v=>(v>0?'+':'')+(v*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+ for(const r of lista){let s=0;const w=r.why;
+  if(r.tr>0){s+=2;w.push('Tendencia alcista: precio sobre su media de 20 sesiones.')}else if(r.tr<0){s-=2;w.push('Tendencia bajista: precio bajo su media de 20 sesiones.')}else w.push('Sin tendencia clara.');
+  if(r.r20>0.02){s+=1;w.push('Impulso positivo: '+FP(r.r20)+' en 20 sesiones.')}else if(r.r20<-0.02){s-=1;w.push('Impulso negativo: '+FP(r.r20)+' en 20 sesiones.')}
+  const rs=Math.round(r.rsi);
+  if(r.rsi<30){s+=1;w.push('RSI '+rs+': sobreventa, posible rebote.')}else if(r.rsi>70){s-=1;w.push('RSI '+rs+': sobrecompra, riesgo de recogida de beneficios.')}else if(r.tr>0&&r.rsi>=45&&r.rsi<=62){s+=1;w.push('RSI '+rs+': subida sin calentamiento.')}
+  if(r.tr>0&&r.close<=r.s10*1.01){s+=1;w.push('Retroceso hasta su media de 10: buen punto de entrada.')}
+  const dd=sm[r.s]-all;if(dd>0.01){s+=1;w.push('Su sector va mejor que la media.')}else if(dd<-0.01){s-=1;w.push('Su sector va peor que la media.')}
+  r.score=s;r.sig=s>=3?'COMPRAR':s>=1?'VIGILAR':s<=-2?'VENDER':'NEUTRAL';
+  r.entry=r.tr>0?Math.max(Math.min(r.close,r.s10),r.close-r.atr):r.close;r.stop=r.entry-2*r.atr;r.t1=r.entry+3*r.atr}
+ const lastd=lista.map(r=>String(r.d).slice(0,10)).sort().pop();
+ const cand=lista.filter(r=>r.sig==='COMPRAR'||r.sig==='VIGILAR'),ord=(a,b)=>b.score-a.score||Math.abs(a.rsi-55)-Math.abs(b.rsi-55);
+ const recs=[...cand.filter(r=>String(r.d).startsWith(lastd)).sort(ord),...cand.filter(r=>!String(r.d).startsWith(lastd)).sort(ord)].slice(0,5);
+ const by={};for(const r of lista)by[r.t]=r;
+ return{lista,recs,sec:ss,all,by,fx:data.fx,generado:data.generado,total:data.empresas.length};
+}
+function tamano(r){let risk=r.entry-r.stop;if(risk<=0)risk=r.entry*0.02;return Math.max(1,Math.floor(Math.min(CAP*0.01/risk,CAP*0.2*FX()/r.entry)))}
+function precio(t){return A&&A.by[t]?A.by[t].last:null}
+function reservado(){return S.pend.reduce((a,o)=>a+o.q*o.lim/FX(),0)}
+function valorTotal(){return S.cash+S.pos.reduce((a,p)=>a+p.q*(precio(p.t)??p.px)/FX(),0)}
+function comprar(r,q,px){const cost=q*px/FX();S.cash-=cost;const ex=S.pos.find(p=>p.t===r.t);
+ if(ex){ex.px=(ex.px*ex.q+px*q)/(ex.q+q);ex.q+=q;ex.stop=r.stop;ex.tgt=r.t1}else S.pos.push({t:r.t,n:r.n,q,px,stop:r.stop,tgt:r.t1,d:hoy(),dd:r.d});
+ S.hist.unshift({d:hoy(),op:'Compra',t:r.t,n:r.n,q,px,bp:px,e:-cost,pl:null,pc:null})}
+function vender(p,px,motivo){const val=p.q*px/FX(),inv=p.q*p.px/FX(),pl=val-inv;S.cash+=val;S.pos.splice(S.pos.indexOf(p),1);
+ S.hist.unshift({d:hoy(),op:motivo,t:p.t,n:p.n,q:p.q,px,bp:p.px,e:val,pl,pc:pl/inv});return pl}
+function ejecutarOrdenes(){const msgs=[];
+ for(const o of [...S.pend]){const r=A.by[o.t];if(!r||String(r.d)<=String(o.dd))continue;
+  if(r.last<=o.lim){S.pend.splice(S.pend.indexOf(o),1);if(o.q*o.lim/FX()<=S.cash){comprar({t:o.t,n:o.n,stop:o.stop,t1:o.tgt,d:r.d},o.q,o.lim);msgs.push('Compra ejecutada: '+o.n+' '+o.q+' acc. a $'+nf(o.lim))}}}
+ for(const p of [...S.pos]){const r=A.by[p.t];if(!r||String(r.d)<=String(p.dd))continue;
+  if(r.last>=p.tgt){const pl=vender(p,p.tgt,'Orden de venta ejecutada');msgs.push('Venta ejecutada: '+p.n+' a $'+nf(p.tgt)+' ('+eurs(pl)+')')}
+  else if(r.last<=p.stop){const pl=vender(p,p.stop,'Stop ejecutado');msgs.push('Stop ejecutado: '+p.n+' a $'+nf(p.stop)+' ('+eurs(pl)+')')}}
+ if(msgs.length)guardarS();return msgs}
+const R4=v=>Math.round(v*1e4)/1e4;
+function estado(){
+ let gen='';if(A){const d=new Date(A.generado),p=n=>String(n).padStart(2,'0');if(!isNaN(d))gen=p(d.getDate())+'/'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())}
+ return{ok:true,gen,fx:FX(),cap:CAP,ib:IBM,vivo:false,bajando:false,cash:S.cash,res:reservado(),total:valorTotal(),ultimo:ULT,
+  recs:A?A.recs.map(r=>r.t):[],emp:A?A.lista.map(r=>({t:r.t,n:r.n,s:r.s,p:r.p,d:String(r.d),last:r.last,close:r.close,r20:r.r20,rsi:r.rsi,tr:r.tr,sig:r.sig,score:r.score,entry:r.entry,stop:r.stop,t1:r.t1,why:r.why,c:r.c.slice(-30),q:tamano(r)})):[],
+  sec:A?A.sec:[],all:A?A.all:0,pos:S.pos,pend:S.pend,hist:S.hist.slice(0,60)}}
+function ok(msg,ib){ULT=msg;guardarS();return{ok:true,msg,ib}}
+function accion(path,b){const fx=FX();
+ if(path==='/api/comprar'){const r=A&&A.by[b.t];if(!r)return{ok:false,msg:'Empresa no encontrada.'};
+  if(r.sig==='VENDER')return{ok:false,msg:'Esta empresa tiene señal de VENDER: no se recomienda comprarla.'};
+  const q=b.q|0;if(q<=0)return{ok:false,msg:'Indica cuántas acciones.'};const disp=S.cash-reservado();
+  if(b.modo==='orden'){const cost=q*r.entry/fx;if(cost>disp+1e-9)return{ok:false,msg:'No hay dinero disponible suficiente: necesitas '+eur(cost)+' y tienes '+eur(Math.max(0,disp))+'.'};
+   S.pend.push({t:r.t,n:r.n,q,lim:r.entry,stop:r.stop,tgt:r.t1,d:hoy(),dd:r.d,ib:IBM});
+   return ok('Orden de compra pendiente: '+q+' acciones de '+r.n+' a $'+nf(r.entry)+'. Se ejecutará sola cuando el precio baje a ese nivel.',IBM&&{op:'COMPRA (orden limitada con venta y stop)',t:r.t,n:r.n,q,lim:r.entry,tgt:r.t1,stop:r.stop})}
+  const cost=q*r.last/fx;if(cost>disp+1e-9)return{ok:false,msg:'No hay dinero disponible suficiente: necesitas '+eur(cost)+' y tienes '+eur(Math.max(0,disp))+'.'};
+  comprar(r,q,r.last);const p=S.pos.find(x=>x.t===r.t);if(IBM&&p)p.ib=true;
+  return ok('Compradas '+q+' acciones de '+r.n+' a $'+nf(r.last)+'. Orden de venta puesta a $'+nf(r.t1)+' y stop a $'+nf(r.stop)+'.',IBM&&{op:'COMPRA (limitada, con venta y stop)',t:r.t,n:r.n,q,lim:r.last*1.005,tgt:r.t1,stop:r.stop})}
+ if(path==='/api/vender'){const p=S.pos.find(x=>x.t===b.t);if(!p)return{ok:false,msg:'Esa posición ya no está en la cartera.'};
+  const l=precio(p.t)??p.px,n=p.n,q=p.q,ib=IBM;const pl=vender(p,l,'Venta manual');
+  return ok('Vendidas '+q+' acciones de '+n+' a $'+nf(l)+' ('+eurs(pl)+').',ib&&{op:'VENTA a mercado (cancela antes su venta y stop)',t:p.t,n,q})}
+ if(path==='/api/cancelar'){const o=S.pend.find(x=>x.t===b.t);if(!o)return{ok:false,msg:'Esa orden ya no está pendiente.'};
+  S.pend.splice(S.pend.indexOf(o),1);return ok('Orden de compra de '+o.n+' cancelada.',IBM&&{op:'CANCELAR la orden de compra',t:o.t,n:o.n,q:o.q})}
+ return{ok:false,msg:'?'}}
+
+let D=null,view='hoy',filt='Todas',q='',fallos=0,timer=null,busy=false;
+try{view=localStorage.getItem('broker-v')||'hoy'}catch(e){}
+if(['hoy','sen','car','sec'].includes(qs.get('v')))view=qs.get('v');
+
+async function load(){
+ let data=null;
+ try{const r=await fetch('datos.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();try{localStorage.setItem('broker-datos',JSON.stringify(data))}catch(e){}fallos=0}
+ catch(e){fallos++;try{data=JSON.parse(localStorage.getItem('broker-datos'))}catch(_){}}
+ if(data){RAW=data;A=analizar(RAW)}
+ if(!S){S=cargarS();if(!S){D=null;bienvenida();schedule();return}}
+ if(A){const m=ejecutarOrdenes();if(m.length)toast(m.join(' · '))}
+ D=estado();render();if(fallos)conn('off');schedule();
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)load();else schedule()},fallos?60000:300000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+function conn(s){
+ const d=$('dot');d.className='dot '+(s==='ok'?'ok':'ko');
+ if(s==='off')$('estado').textContent='Sin internet: precios guardados del '+(D&&D.gen||'—');
+}
+function resumenPC(){return PC.pos.length+' posiciones, '+PC.pend.length+' órdenes pendientes y '+eur(PC.cash)+' de efectivo'}
+function bienvenida(){
+ $('main').innerHTML='<div class="card"><b style="font-size:19px">Bienvenido a BROKER en el móvil</b><p class="note">Tu cartera se guarda en este teléfono. ¿Cómo quieres empezar?</p><button class="btn buy" data-ini="pc">Con mi cartera del PC</button><p class="note">'+resumenPC()+' (copiada del PC el 02/12/2026).</p><button class="btn" data-ini="cero">Desde cero con 10.000 €</button></div>';
+}
+function herramientas(){
+ return '<h2>Copia de seguridad</h2><div class="card"><p class="note" style="margin-top:0">La cartera vive en este móvil. Haz una copia de vez en cuando y guárdala (por ejemplo, envíatela por WhatsApp o correo).</p><button class="btn" data-tool="copiar">Copiar mi cartera</button><button class="btn" data-tool="restaurar">Restaurar una copia</button><button class="btn" data-tool="pc">Volver a cargar mi cartera del PC</button><button class="btn" data-tool="reset">Reiniciar con 10.000 €</button></div>';
+}
+function ibkrSheet(o){
+ const det=o.lim!=null?'<div class="ord"><span>Acción</span><span class="num">'+esc(o.t)+'</span><span>Cantidad</span><span class="num">'+o.q+'</span><span>Precio límite de compra</span><span class="num">'+usd(o.lim)+'</span><span class="pos">Toma de beneficios (venta)</span><span class="num pos">'+usd(o.tgt)+'</span><span class="neg">Stop</span><span class="num neg">'+usd(o.stop)+'</span></div>':'<div class="ord"><span>Acción</span><span class="num">'+esc(o.t)+'</span><span>Cantidad</span><span class="num">'+o.q+'</span></div>';
+ open('<b style="font-size:20px">Ahora hazlo en IBKR</b><p class="note">'+esc(o.op)+' · '+esc(o.n)+'</p><div class="card">'+det+'</div><p class="note">Abre la app <b>IBKR Mobile</b>, entra en tu cuenta <b>Paper Trading (demo)</b> y pon esta orden. En una compra usa «Orden con Bracket» (Attach: Profit Taker y Stop Loss) con estos precios.</p><a class="btn blue" style="display:block;text-align:center;text-decoration:none;line-height:26px" href="https://www.interactivebrokers.com/sso/Login" target="_blank" rel="noopener">Abrir IBKR</a><button class="btn" data-close="1">Hecho</button>');
+}
+function emp(t){return D.emp.find(e=>e.t===t)}
+function last(t,def){const e=emp(t);return e?e.last:def}
+
+function render(){
+ const g=D.total-D.cap,disp=D.cash-D.res;
+ $('total').textContent=eur(D.total);
+ $('pl').textContent=eurs(g)+' ('+pct(g/D.cap)+') desde el inicio';$('pl').style.color=g>0?'var(--gl)':g<0?'var(--rl)':'#fff';
+ $('disp').textContent=eur(Math.max(0,disp));$('disp').style.color=disp>0.005?'var(--gl)':'var(--rl)';
+ $('cash').textContent='Efectivo '+eur(D.cash)+(D.pend.length?' · reservado '+eur(D.res):'');
+ conn('ok');$('estado').textContent=D.emp.length?'Precios del '+(D.gen||'—')+' · '+D.emp.length+' empresas':'Aún no hay precios descargados';
+ $('bVivo').classList.toggle('on',!!D.ib);$('bVivo').textContent=D.ib?'IBKR demo: sí':'IBKR demo: no';$('ib').textContent='';
+ for(const b of $('nav').children)b.classList.toggle('on',b.dataset.v===view);
+ const m=$('main'),y=scrollY;
+ m.innerHTML=view==='hoy'?vHoy():view==='sen'?vSen():view==='car'?vCar():vSec();
+ if(view==='sen'){const i=$('bus');i.value=q;i.oninput=()=>{q=i.value;$('slist').innerHTML=senList()}}
+ scrollTo(0,y);
+}
+function spark(c,e){
+ if(!c||c.length<2)return'';
+ const W=300,H=64,mn=Math.min(...c,e?e.stop:Infinity),mx=Math.max(...c,e?e.t1:-Infinity),sy=v=>H-4-(v-mn)/(mx-mn||1)*(H-8);
+ const pts=c.map((v,i)=>(i*W/(c.length-1)).toFixed(1)+','+sy(v).toFixed(1)).join(' ');
+ const up=c[c.length-1]>=c[0];
+ let lines='';
+ if(e&&(e.sig==='COMPRAR'||e.sig==='VIGILAR'))lines=[[e.t1,'#3ad07a'],[e.entry,'#9aa4ad'],[e.stop,'#ff5a4e']].map(([v,col])=>'<line x1="0" x2="'+W+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="'+col+'" stroke-dasharray="4 4" stroke-width="1"/>').join('');
+ return '<svg class="sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+lines+'<polyline points="'+pts+'" fill="none" stroke="'+(up?'#0b7a3b':'#c81d12')+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+}
+function vHoy(){
+ const rs=D.recs.map(emp).filter(Boolean);
+ if(!rs.length)return '<h2>Las 5 de hoy</h2><div class="card empty">Hoy ninguna empresa cumple las condiciones de compra. No operar también es una decisión.</div>';
+ return '<h2>Las 5 de hoy</h2><p class="note">Válidas hasta el próximo cierre. Al comprar quedan puestas la orden de venta y el stop.</p>'+rs.map((e,i)=>'<div class="card"><div class="ct"><div><b>'+(i+1)+'. '+esc(e.n)+'</b><div class="tk">'+esc(e.t)+' · '+esc(e.s)+'</div></div><div class="num"><span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span><div class="tk">'+usd(e.last)+'</div></div></div>'+spark(e.c,e)+
+ '<div class="ord"><span>Comprar '+e.q+' acc. a</span><span class="num">'+usd(e.entry)+'</span><span class="pos">Orden de venta</span><span class="num pos">'+usd(e.t1)+' ('+pct(e.t1/e.entry-1)+')</span><span class="neg">Stop</span><span class="num neg">'+usd(e.stop)+' ('+pct(e.stop/e.entry-1)+')</span></div>'+
+ '<ul class="why">'+e.why.slice(0,3).map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul><button class="btn buy" data-buy="'+esc(e.t)+'">Comprar</button></div>').join('');
+}
+function senList(){
+ const s=q.trim().toLowerCase();
+ const rows=D.emp.filter(e=>(filt==='Todas'||e.sig===filt)&&(!s||(e.n+' '+e.t).toLowerCase().includes(s))).sort((a,b)=>b.score-a.score);
+ return rows.map(e=>'<button class="it" data-det="'+esc(e.t)+'"><span class="nm">'+esc(e.n)+'</span><span class="num">'+usd(e.last)+'</span><span class="tk">'+esc(e.t)+' · '+esc(e.s)+'</span><span class="num"><span class="tk '+cls(e.r20)+'">'+pct(e.r20)+'</span> <span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span></span></button>').join('')||'<div class="empty">Ninguna empresa con ese filtro.</div>';
+}
+function vSen(){
+ const c={};for(const e of D.emp)c[e.sig]=(c[e.sig]||0)+1;
+ return '<h2>Señales</h2><p class="note">'+D.emp.length+' empresas al día: '+(c.COMPRAR||0)+' comprar, '+(c.VIGILAR||0)+' vigilar, '+(c.VENDER||0)+' vender. Toca una para ver el detalle.</p>'+
+ '<input type="search" id="bus" placeholder="Buscar empresa o ticker" autocomplete="off"><div class="chips">'+['Todas','COMPRAR','VIGILAR','NEUTRAL','VENDER'].map(f=>'<button class="chip'+(f===filt?' on':'')+'" data-f="'+f+'">'+f+'</button>').join('')+'</div>'+
+ '<div class="card list" id="slist">'+senList()+'</div>';
+}
+function vCar(){
+ const fx=D.fx;let h='<h2>Posiciones abiertas</h2>';
+ h+=D.pos.length?D.pos.map(p=>{const l=last(p.t,p.px),v=p.q*l/fx,r=p.q*(l-p.px)/fx;return '<div class="card"><div class="ct"><div><b>'+esc(p.n)+'</b><div class="tk">'+esc(p.t)+' · '+p.q+' acc. compradas a '+usd(p.px)+'</div></div><div class="num"><b>'+eur(v)+'</b><div class="'+cls(r)+'">'+eurs(r)+' ('+pct(l/p.px-1)+')</div></div></div>'+
+ '<div class="ord"><span>Precio actual</span><span class="num">'+usd(l)+'</span><span class="pos">Venta objetivo</span><span class="num pos">'+usd(p.tgt)+'</span><span class="neg">Stop</span><span class="num neg">'+usd(p.stop)+'</span></div><button class="btn sell" data-sell="'+esc(p.t)+'">Vender ahora</button></div>'}).join(''):'<div class="card empty">No tienes acciones ahora mismo.</div>';
+ h+='<h2>Órdenes de compra pendientes</h2>';
+ h+=D.pend.length?D.pend.map(o=>{const l=last(o.t,null);return '<div class="card"><div class="ct"><div><b>'+esc(o.n)+'</b><div class="tk">'+esc(o.t)+' · desde '+esc(o.d)+'</div></div><div class="num"><b>'+o.q+' acc. a '+usd(o.lim)+'</b><div class="tk">'+eur(o.q*o.lim/fx)+' reservados</div></div></div>'+
+ '<div class="ord"><span>Precio actual</span><span class="num">'+(l!=null?usd(l):'—')+'</span><span class="pos">Venta objetivo</span><span class="num pos">'+usd(o.tgt)+'</span><span class="neg">Stop</span><span class="num neg">'+usd(o.stop)+'</span></div><button class="btn" data-can="'+esc(o.t)+'">Cancelar orden</button></div>'}).join(''):'<div class="card empty">No hay órdenes esperando.</div>';
+ h+='<h2>Historial</h2><div class="card list">'+(D.hist.length?D.hist.map(x=>'<div class="it"><span class="nm">'+esc(x.op)+' · '+esc(x.n)+'</span><span class="num '+cls(x.pl)+'">'+(x.pl!=null?eurs(x.pl):eur(x.e))+'</span><span class="tk">'+esc(x.d)+' · '+x.q+' acc. a '+usd(x.px)+'</span><span class="num tk '+cls(x.pc)+'">'+(x.pc!=null?pct(x.pc):'')+'</span></div>').join(''):'<div class="empty">Aún no has hecho operaciones.</div>')+'</div>';
+h+=herramientas();
+ return h;
+}
+function vSec(){
+ const mx=Math.max(...D.sec.map(x=>Math.abs(x.r)),0.01);
+ return '<h2>Sectores</h2><p class="note">Rentabilidad media de las últimas 20 sesiones. Media de todas: <b class="'+cls(D.all)+'">'+pct(D.all)+'</b></p>'+D.sec.map(x=>{const w=Math.abs(x.r)/mx*50;return '<div class="card"><div class="ct"><b>'+esc(x.s)+'</b><span class="num '+cls(x.r)+'"><b>'+pct(x.r)+'</b></span></div><div class="bar"><i style="background:'+(x.r>=0?'var(--g)':'var(--r)')+';'+(x.r>=0?'left:50%':'right:50%')+';width:'+w+'%"></i></div><div class="tk">'+x.n+' empresas · '+nf(x.up*100,0)+' % en tendencia alcista · '+(x.r>D.all+0.01?'más fuerte que la media':x.r<D.all-0.01?'más débil que la media':'en la media')+'</div><p class="note" style="margin:6px 0 0">'+esc(x.nota)+'</p></div>'}).join('');
+}
+
+function open(html){$('sh').innerHTML=html;$('sheet').classList.add('open')}
+function close(){$('sheet').classList.remove('open')}
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('show'),6000)}
+
+function detail(t){
+ const e=emp(t);if(!e)return;
+ const b=e.sig==='COMPRAR'||e.sig==='VIGILAR';
+ open('<div class="ct"><div><b style="font-size:20px">'+esc(e.n)+'</b><div class="tk">'+esc(e.t)+' · '+esc(e.s)+' · '+esc(e.p)+'</div></div><span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span></div><div class="card" style="margin-top:12px">'+spark(e.c,e)+
+ '<div class="ord"><span>Último precio</span><span class="num">'+usd(e.last)+'</span><span class="tk">Dato</span><span class="num tk">'+esc(e.d)+'</span><span>20 sesiones</span><span class="num '+cls(e.r20)+'">'+pct(e.r20)+'</span><span>RSI</span><span class="num">'+nf(e.rsi,0)+'</span>'+
+ (b?'<span>Entrada recomendada</span><span class="num">'+usd(e.entry)+'</span><span class="pos">Orden de venta</span><span class="num pos">'+usd(e.t1)+'</span><span class="neg">Stop</span><span class="num neg">'+usd(e.stop)+'</span>':'')+'</div><ul class="why">'+e.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>'+
+ (e.sig==='VENDER'?'<p class="note">Señal de VENDER: no se recomienda comprarla.</p>':'<button class="btn buy" data-buy="'+esc(e.t)+'">Comprar</button>')+'<button class="btn" data-close="1">Cerrar</button>');
+}
+function buy(t){
+ const e=emp(t);if(!e)return;
+ const now=e.last<=e.entry*1.002,disp=D.cash-D.res;
+ open('<b style="font-size:20px">Comprar '+esc(e.n)+'</b><div class="tk">'+esc(e.t)+' · precio actual '+usd(e.last)+'</div><div class="card" style="margin-top:12px"><div class="tk">¿Cuántas acciones?</div><div class="qty"><button data-q="-1">−</button><input type="number" id="qn" inputmode="numeric" min="1" value="'+e.q+'"><button data-q="1">+</button></div><div class="ord" id="qinfo"></div><div class="tk">Disponible para invertir: '+eur(Math.max(0,disp))+'</div></div>'+
+ (now?'<button class="btn buy" data-go="ya">Comprar ya a '+usd(e.last)+'</button>':'<p class="note">El precio actual ('+usd(e.last)+') está por encima de la compra recomendada ('+usd(e.entry)+').</p><button class="btn buy" data-go="orden">Dejar orden de compra a '+usd(e.entry)+'</button><button class="btn blue" data-go="ya">Comprar ya a '+usd(e.last)+'</button>')+
+ '<button class="btn" data-close="1">Cancelar</button>'+(D.ib?'<p class="note">Modo IBKR demo: después te diré qué orden poner en la app de IBKR.</p>':''));
+ const qn=$('qn'),info=()=>{const n=Math.max(0,parseInt(qn.value)||0),px=now?e.last:e.entry;$('qinfo').innerHTML='<span>Importe</span><span class="num">'+eur(n*px/D.fx)+'</span><span class="pos">Ganancia potencial</span><span class="num pos">'+eur(n*(e.t1-px)/D.fx)+'</span><span class="neg">Pérdida máxima</span><span class="num neg">'+eur(n*(px-e.stop)/D.fx)+'</span>'};
+ qn.oninput=info;info();
+ $('sh').dataset.t=t;
+}
+function act(path,body,btn){
+ if(!A){toast('Todavía no hay precios. Conéctate a internet y pulsa Actualizar precios.');return}
+ const r=accion(path,body);D=estado();render();
+ if(r.ok&&r.ib){ibkrSheet(r.ib);$('sh').insertAdjacentHTML('afterbegin','<p class="note" style="margin-top:0">'+esc(r.msg)+'</p>')}else{if(r.ok)close();toast(r.msg)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.v){view=d.v;try{localStorage.setItem('broker-v',view)}catch(_){};if(D)render();scrollTo(0,0)}
+ else if(d.f){filt=d.f;render()}
+ else if(d.det)detail(d.det);
+ else if(d.buy)buy(d.buy);
+ else if(d.close)close();
+ else if(d.q){const i=$('qn');i.value=Math.max(1,(parseInt(i.value)||0)+ +d.q);i.oninput()}
+ else if(d.go){const q=parseInt($('qn').value)||0;if(q<1){toast('Indica cuántas acciones.');return}act('/api/comprar',{t:$('sh').dataset.t,q,modo:d.go},b)}
+ else if(d.sell){const p=D.pos.find(x=>x.t===d.sell);if(!p)return;const l=last(p.t,p.px);open('<b style="font-size:20px">¿Vender '+p.q+' acciones de '+esc(p.n)+'?</b><p class="note">A unos '+usd(l)+' cada una. Resultado aproximado: <b class="'+cls(p.q*(l-p.px))+'">'+eurs(p.q*(l-p.px)/D.fx)+'</b>.'+(D.ib?' Después te diré qué poner en IBKR.':'')+'</p><button class="btn sell" data-dosell="'+esc(p.t)+'">Sí, vender</button><button class="btn" data-close="1">No</button>')}
+ else if(d.dosell)act('/api/vender',{t:d.dosell},b);
+ else if(d.can){const o=D.pend.find(x=>x.t===d.can);if(!o)return;open('<b style="font-size:20px">¿Cancelar la orden de '+esc(o.n)+'?</b><p class="note">'+o.q+' acciones a '+usd(o.lim)+'. Se liberan '+eur(o.q*o.lim/D.fx)+'.</p><button class="btn sell" data-docan="'+esc(o.t)+'">Sí, cancelar</button><button class="btn" data-close="1">No</button>')}
+ else if(d.docan)act('/api/cancelar',{t:d.docan},b);
+ else if(b.id==='bAct'){toast('Buscando precios nuevos…');load()}
+ else if(b.id==='bVivo'){IBM=!IBM;try{localStorage.setItem('broker-ib',IBM?'1':'0')}catch(_){};toast(IBM?'Modo IBKR: después de cada operación te diré qué poner en la app de IBKR (cuenta demo).':'Modo IBKR desactivado.');if(D){D=estado();render()}}
+ else if(d.ini){S=d.ini==='pc'?JSON.parse(JSON.stringify(PC)):nuevo();guardarS();load()}
+ else if(d.tool==='copiar'){const t=JSON.stringify(S);navigator.clipboard.writeText(t).then(()=>toast('Cartera copiada. Pégala en un mensaje para guardarla.'),()=>open('<b>Copia de tu cartera</b><p class="note">Mantén pulsado para seleccionar y copiar.</p><textarea style="width:100%;height:200px;font-size:13px">'+esc(t)+'</textarea><button class="btn" data-close="1">Cerrar</button>'))}
+ else if(d.tool==='restaurar')open('<b style="font-size:20px">Restaurar una copia</b><p class="note">Pega aquí el texto de la copia. Sustituirá la cartera actual.</p><textarea id="rest" style="width:100%;height:180px;font-size:14px"></textarea><button class="btn buy" data-tool="dorest">Restaurar</button><button class="btn" data-close="1">Cancelar</button>')
+ else if(d.tool==='dorest'){try{const j=JSON.parse($('rest').value);if(typeof j.cash!=='number')throw 0;S={cash:j.cash,fx:j.fx||1.15,pos:j.pos||[],pend:j.pend||[],hist:j.hist||[]};guardarS();close();toast('Cartera restaurada.');load()}catch(_){toast('Ese texto no es una copia válida.')}}
+ else if(d.tool==='pc'||d.tool==='reset')open('<b style="font-size:20px">'+(d.tool==='pc'?'¿Cargar la cartera del PC?':'¿Reiniciar con 10.000 €?')+'</b><p class="note">Se perderá lo que tengas ahora en el móvil.</p><button class="btn sell" data-tool="do'+d.tool+'">Sí</button><button class="btn" data-close="1">No</button>')
+ else if(d.tool==='dopc'||d.tool==='doreset'){S=d.tool==='dopc'?JSON.parse(JSON.stringify(PC)):nuevo();guardarS();close();load()}
+});
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: Precios y web
+on:
+  schedule:
+    - cron: '*/15 13-21 * * 1-5'   # cada 15 min durante la sesión de EE.UU. (hora UTC)
+    - cron: '30 22 * * 1-5'        # una vez tras el cierre
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: precios
+  cancel-in-progress: false
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: '3.12'
+      - name: Descargar precios
+        if: github.event_name != 'push'
+        run: python precios.py
+      - name: Guardar precios
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "broker-bot"
+          git config user.email "broker-bot@users.noreply.github.com"
+          git add datos.json
+          git diff --cached --quiet || (git commit -m "Precios $(date -u +%Y-%m-%dT%H:%MZ)" && git push)
+      - name: Preparar web
+        run: mkdir _site && cp index.html datos.json manifest.json icono.png _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4

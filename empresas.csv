@@ -1,0 +1,137 @@
+﻿ticker,name,sector,country
+AAPL,Apple,Tecnología,EE.UU.
+ABBV,AbbVie,Salud,EE.UU.
+ABT,Abbott Laboratories,Salud,EE.UU.
+ACN,Accenture,Tecnología,Irlanda
+ADI,Analog Devices,Semiconductores,EE.UU.
+AMAT,Applied Materials,Semiconductores,EE.UU.
+AMD,AMD,Semiconductores,EE.UU.
+AMGN,Amgen,Salud,EE.UU.
+AMZN,Amazon,Consumo discrecional,EE.UU.
+ANET,Arista Networks,Tecnología,EE.UU.
+APH,Amphenol,Tecnología,EE.UU.
+APP,AppLovin,Tecnología,EE.UU.
+ASML,ASML,Semiconductores,Países Bajos
+AVGO,Broadcom,Semiconductores,EE.UU.
+AXP,American Express,Financiero,EE.UU.
+AZN,AstraZeneca,Salud,Reino Unido
+BA,Boeing,Industria,EE.UU.
+BABA,Alibaba,Consumo discrecional,China
+BAC,Bank of America,Financiero,EE.UU.
+BBVA,BBVA,Financiero,España
+BHP,BHP Group,Materiales,Australia
+BLK,BlackRock,Financiero,EE.UU.
+BMY,Bristol-Myers Squibb,Salud,EE.UU.
+BRK-B,Berkshire Hathaway,Financiero,EE.UU.
+BUD,Anheuser-Busch InBev,Consumo básico,Bélgica
+BX,Blackstone,Financiero,EE.UU.
+C,Citigroup,Financiero,EE.UU.
+CAT,Caterpillar,Industria,EE.UU.
+CB,Chubb,Financiero,Suiza
+COP,ConocoPhillips,Energía,EE.UU.
+COST,Costco,Consumo básico,EE.UU.
+CRM,Salesforce,Tecnología,EE.UU.
+CRWD,CrowdStrike,Tecnología,EE.UU.
+CSCO,Cisco,Tecnología,EE.UU.
+CVX,Chevron,Energía,EE.UU.
+DE,Deere & Company,Industria,EE.UU.
+DELL,Dell,Tecnología,EE.UU.
+DHR,Danaher,Salud,EE.UU.
+DIS,Walt Disney,Comunicación,EE.UU.
+ETN,Eaton,Industria,Irlanda
+GE,General Electric,Industria,EE.UU.
+GEV,GE Vernova,Industria,EE.UU.
+GILD,Gilead Sciences,Salud,EE.UU.
+GOOGL,Alphabet (Google),Comunicación,EE.UU.
+GS,Goldman Sachs,Financiero,EE.UU.
+HD,Home Depot,Consumo discrecional,EE.UU.
+HDB,HDFC Bank,Financiero,India
+HSBC,HSBC,Financiero,Reino Unido
+IBKR,Interactive Brokers,Financiero,EE.UU.
+IBM,IBM,Tecnología,EE.UU.
+IBN,ICICI Bank,Financiero,India
+ISRG,Intuitive Surgical,Salud,EE.UU.
+JNJ,Johnson & Johnson,Salud,EE.UU.
+JPM,JPMorgan Chase,Financiero,EE.UU.
+KLAC,KLA,Semiconductores,EE.UU.
+KO,Coca-Cola,Consumo básico,EE.UU.
+LIN,Linde,Materiales,Reino Unido
+LLY,Eli Lilly,Salud,EE.UU.
+LMT,Lockheed Martin,Industria,EE.UU.
+LOW,Lowe's,Consumo discrecional,EE.UU.
+LRCX,Lam Research,Semiconductores,EE.UU.
+MA,Mastercard,Financiero,EE.UU.
+MCD,McDonald's,Consumo discrecional,EE.UU.
+META,Meta Platforms,Comunicación,EE.UU.
+MRK,Merck,Salud,EE.UU.
+MRVL,Marvell Technology,Semiconductores,EE.UU.
+MS,Morgan Stanley,Financiero,EE.UU.
+MSFT,Microsoft,Tecnología,EE.UU.
+MU,Micron Technology,Semiconductores,EE.UU.
+MUFG,Mitsubishi UFJ Financial,Financiero,Japón
+NEE,NextEra Energy,Utilities,EE.UU.
+NFLX,Netflix,Comunicación,EE.UU.
+NVDA,NVIDIA,Semiconductores,EE.UU.
+NVO,Novo Nordisk,Salud,Dinamarca
+ORCL,Oracle,Tecnología,EE.UU.
+PANW,Palo Alto Networks,Tecnología,EE.UU.
+PDD,PDD Holdings,Consumo discrecional,China
+PEP,PepsiCo,Consumo básico,EE.UU.
+PFE,Pfizer,Salud,EE.UU.
+PG,Procter & Gamble,Consumo básico,EE.UU.
+PGR,Progressive,Financiero,EE.UU.
+PLTR,Palantir,Tecnología,EE.UU.
+QCOM,Qualcomm,Semiconductores,EE.UU.
+RTX,RTX,Industria,EE.UU.
+RY,Royal Bank of Canada,Financiero,Canadá
+SAN,Banco Santander,Financiero,España
+SAP,SAP,Tecnología,Alemania
+SCHW,Charles Schwab,Financiero,EE.UU.
+SHEL,Shell,Energía,Reino Unido
+SHOP,Shopify,Tecnología,Canadá
+SMFG,Sumitomo Mitsui Financial,Financiero,Japón
+SNY,Sanofi,Salud,Francia
+SONY,Sony,Consumo discrecional,Japón
+SPGI,S&P Global,Financiero,EE.UU.
+STX,Seagate Technology,Tecnología,Irlanda
+T,AT&T,Comunicación,EE.UU.
+TD,Toronto Dominion Bank,Financiero,Canadá
+TJX,TJX Companies,Consumo discrecional,EE.UU.
+TM,Toyota,Consumo discrecional,Japón
+TMO,Thermo Fisher Scientific,Salud,EE.UU.
+TMUS,T-Mobile US,Comunicación,EE.UU.
+TSLA,Tesla,Consumo discrecional,EE.UU.
+TSM,TSMC,Semiconductores,Taiwán
+TTE,TotalEnergies,Energía,Francia
+TXN,Texas Instruments,Semiconductores,EE.UU.
+UBER,Uber,Industria,EE.UU.
+UBS,UBS,Financiero,Suiza
+UL,Unilever,Consumo básico,Reino Unido
+UNH,UnitedHealth,Salud,EE.UU.
+UNP,Union Pacific,Industria,EE.UU.
+V,Visa,Financiero,EE.UU.
+VRTX,Vertex Pharmaceuticals,Salud,EE.UU.
+VZ,Verizon,Comunicación,EE.UU.
+WDC,Western Digital,Tecnología,EE.UU.
+WELL,Welltower,Inmobiliario,EE.UU.
+WFC,Wells Fargo,Financiero,EE.UU.
+WMT,Walmart,Consumo básico,EE.UU.
+XOM,Exxon Mobil,Energía,EE.UU.
+MO,Altria,Consumo básico,EE.UU.
+SBUX,Starbucks,Consumo discrecional,EE.UU.
+PLD,Prologis,Inmobiliario,EE.UU.
+ADP,Automatic Data Processing,Industria,EE.UU.
+MFG,Mizuho Financial,Financiero,Japón
+PH,Parker-Hannifin,Industria,EE.UU.
+MCK,McKesson,Salud,EE.UU.
+SYK,Stryker,Salud,EE.UU.
+NET,Cloudflare,Tecnología,EE.UU.
+MDT,Medtronic,Salud,Irlanda
+BP,BP,Energía,Reino Unido
+CME,CME Group,Financiero,EE.UU.
+BKNG,Booking Holdings,Consumo discrecional,EE.UU.
+RACE,Ferrari,Consumo discrecional,Italia
+INTC,Intel,Semiconductores,EE.UU.
+PM,Philip Morris International,Consumo básico,EE.UU.
+NVS,Novartis,Salud,Suiza
+SPOT,Spotify,Comunicación,Suecia
