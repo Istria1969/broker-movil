@@ -168,7 +168,7 @@ function puntuar(r,F,FP){const w=r.why;
  const add=(k,txt,sec)=>{const p=P[k];if(p==null||!txt)return;it.push({p,k,t:(p>=60?'A favor':p<=40?'En contra':'Neutral')+' · '+FN[k]+': '+txt+'. Mejor que el '+p+' % '+(sec?'de su sector':'de las empresas')+'.'})};
  add('mom',R.mom!=null&&FP(R.mom)+' en el último año sin contar el último mes');
  add('val',[R.pe!=null?(R.pe>0?'PER '+nf(R.pe,1):'en pérdidas'):'',R.fcfy!=null?'caja libre del '+nf(R.fcfy*100,1)+' % de lo que vale':''].filter(Boolean).join(', '),1);
- add('cal',[R.roe!=null?'rentabilidad sobre fondos propios (ROE) '+P1(R.roe):'',R.mb!=null?'margen bruto '+P1(R.mb):'',R.de!=null?(R.de<0?'fondos propios negativos':'deuda '+nf(R.de/100,1)+' veces sus fondos propios'):''].filter(Boolean).join(', '),1);
+ add('cal',[R.roe!=null?'rentabilidad sobre fondos propios (ROE) '+P1(R.roe):'',R.mb!=null?'margen bruto '+P1(R.mb):'',R.de!=null?(R.de<0?'fondos propios negativos':R.de<10?'casi sin deuda':'deuda '+nf(R.de/100,1)+' veces sus fondos propios'):''].filter(Boolean).join(', '),1);
  add('vol',R.vol!=null&&'oscila un '+P1(R.vol)+' al año');
  add('ana',R.rm!=null&&'recomendación '+nf(R.rm,1)+' de 5 (1 = compra fuerte)'+(R.up!=null?', precio objetivo '+FP(R.up):'')+(R.rev?', '+(R.rev>0?'mejoran':'empeoran')+' opiniones este mes':''));
  it.sort((a,b)=>Math.abs(b.p-50)*PES[b.k]-Math.abs(a.p-50)*PES[a.k]);for(const x of it)w.push(x.t);
