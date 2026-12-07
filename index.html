@@ -45,6 +45,10 @@ h2{font-size:19px;margin:18px 4px 8px}
 .ord .num{font-weight:700}
 svg.sp{width:100%;height:64px;display:block;margin-top:8px}
 .why{color:var(--mut);font-size:14px;margin:6px 0 0;padding-left:18px}
+.fr{display:grid;grid-template-columns:1fr 90px 34px;gap:8px;align-items:center;margin:6px 0;font-size:14px}.fb{height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}.fb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.aviso{font-size:12px;color:var(--mut);border-left:3px solid #d9a400;padding:4px 8px;margin:8px 0}
+.bt{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.bt td,.bt th{padding:4px 2px;text-align:right;border-bottom:1px solid var(--line)}.bt td:first-child,.bt th:first-child{text-align:left}
+.lnk{background:none;border:0;color:#1a6fd1;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
 .btn{border:0;border-radius:12px;min-height:46px;padding:10px 16px;font-weight:700;width:100%;margin-top:10px;background:#e3e8ec;color:var(--ink)}
 .btn.buy{background:var(--g);color:#fff}.btn.sell{background:var(--r);color:#fff}.btn.blue{background:var(--blue);color:#fff}
 .btn:disabled{opacity:.5}
@@ -71,12 +75,16 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stro
 .toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#14181c;color:#fff;padding:12px 14px;border-radius:12px;z-index:20;display:none;max-width:696px;margin:0 auto}
 .toast.show{display:block}
 .empty{color:var(--mut);text-align:center;padding:18px 8px}
+.exp h3{font-size:15px;margin:0 0 4px}.exp .ct:not(:first-child){margin-top:16px}
+.dist{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 2px}.dist i{display:block}
+.ag{border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:700;font-size:15px}.ag.si{background:#d7f5e3;color:var(--g)}.ag.no{background:#fde0dc;color:var(--r)}.ag.mx{background:#e8ecef;color:#4a535b}
+.alert{background:#fff1cc;color:#7a5600;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px}
 .off{background:#fff4f2;border:1px solid #f3c5bf;color:#7a1a12}
 footer{color:var(--mut);font-size:12px;text-align:center;margin:20px 8px}
 @media(prefers-color-scheme:dark){:root{--bg:#0d0f11;--card:#181c20;--ink:#eef1f3;--mut:#9aa4ad;--line:#2a3036;--g:#3ad07a;--r:#ff6b5e}
  header{border-bottom:1px solid #22282d}nav,.chip,input[type=search],input[type=number]{background:#181c20}.chip.on{background:#eef1f3;color:#0d0f11}
  .btn{background:#262c31}.btn.buy{background:#0b7a3b}.btn.sell{background:#b3261b}.qty button{background:#262c31}.bar{background:#262c31}
- .COMPRAR{background:#0f3a22;color:#5fe39a}.VIGILAR{background:#3a3110;color:#ffd666}.NEUTRAL{background:#262c31;color:#b7c0c8}.VENDER{background:#3e1612;color:#ff8a80}.off{background:#2a1513;border-color:#5a2520;color:#ffb4ab}}
+ .COMPRAR{background:#0f3a22;color:#5fe39a}.VIGILAR{background:#3a3110;color:#ffd666}.NEUTRAL{background:#262c31;color:#b7c0c8}.VENDER{background:#3e1612;color:#ff8a80}.ag.si{background:#0f3a22;color:#5fe39a}.ag.no{background:#3e1612;color:#ff8a80}.ag.mx{background:#262c31;color:#b7c0c8}.alert{background:#3a3110;color:#ffd666}.off{background:#2a1513;border-color:#5a2520;color:#ffb4ab}}
 </style>
 </head>
 <body>
@@ -118,14 +126,58 @@ const CAP=10000,SK='broker-cartera';
 const NOTAS={'Semiconductores':'Motor de la IA: caídas bruscas y rebotes violentos. Más riesgo y más oportunidad.','Tecnología':'Software e infraestructura para IA. Sensible a tipos de interés y resultados.','Financiero':'Bancos, pagos y aseguradoras. Se mueven con los tipos y la salud del crédito.','Salud':'Defensivo. Las farmacéuticas saltan con ensayos, aprobaciones y precios.','Industria':'Ciclo económico, defensa y electrificación de redes y centros de datos.','Consumo discrecional':'Depende del gasto de las familias; diciembre trae la campaña navideña.','Consumo básico':'Defensivo y poco volátil. Suele aguantar cuando el mercado cae.','Comunicación':'Publicidad digital, streaming y telecos.','Energía':'Sigue al precio del petróleo y del gas.','Materiales':'Metales y gases industriales, ligados a China y al ciclo.','Utilities':'Defensivo, sensible a los tipos; impulsado por la demanda eléctrica de la IA.','Inmobiliario':'Muy sensible a los tipos de interés.'};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const PC=JSON.parse(document.getElementById('pc').textContent);
-let RAW=null,A=null,S=null,IBM=false,ULT='';
+let RAW=null,OPI=null,FAC=null,A=null,S=null,IBM=false,ULT='';
 function nuevo(){return{cash:CAP,fx:1.15,pos:[],pend:[],hist:[]}}
 function cargarS(){try{const j=JSON.parse(localStorage.getItem(SK));if(j&&typeof j.cash==='number')return{cash:j.cash,fx:j.fx||1.15,pos:j.pos||[],pend:j.pend||[],hist:j.hist||[]}}catch(e){}return null}
 function guardarS(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
 try{IBM=localStorage.getItem('broker-ib')==='1'}catch(e){}
 function hoy(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
 const FX=()=>A&&A.fx?A.fx:S.fx;
-function analizar(data){
+function expertos(o,last){
+ if(!o)return null;const x={};
+ const a=o.a;
+ if(a&&a.m&&(a.n||0)>=3){
+  const up=a.tg&&last?a.tg/last-1:null,rv=a.rev||{},net=(rv.up||0)-(rv.down||0)+((rv.pt_up||0)-(rv.pt_down||0))/2;
+  const d=a.dist&&a.dist.reduce((p,v)=>p+v,0)?a.dist:null,tot=d?d.reduce((p,v)=>p+v,0):0;
+  const pts=Math.max(0,Math.min(100,Math.round(50+(3-a.m)*25+Math.max(-.25,Math.min(.25,up||0))*80+Math.max(-5,Math.min(5,net))*5)));
+  x.a={m:a.m,n:a.n,tg:a.tg,th:a.th,tl:a.tl,up,net,rv,d,tot,buyPct:d?(d[0]+d[1])/tot:null,sellPct:d?(d[3]+d[4])/tot:null,pts,f:o.af,
+   v:(a.m<=2.2&&(up==null||up>=0.05)&&net>-3)?1:(a.m>=3.3||(up!=null&&up<=-0.05)||net<=-6)?-1:0};
+  x.a.pts=x.a.v>0?Math.max(65,pts):x.a.v<0?Math.min(40,pts):Math.max(41,Math.min(64,pts));
+ }
+ const st=o.st,r=o.r;let bp=null,nt=0;
+ if(st){nt=st.bull+st.bear;if(nt>=5)bp=st.bull/nt}
+ if(bp!=null||r){
+  const hot=r&&r.men>=30&&r.men>=3*Math.max(r.men24,1);
+  x.s={bp,nt,msgs:st?st.msgs:0,seg:st?st.seg:null,r,f:o.sf,pts:bp!=null?Math.round(bp*100):null,
+   v:bp==null?0:bp>=0.65?1:bp<=0.4?-1:0,euf:(bp!=null&&bp>=0.85&&nt>=10)||!!hot,hot:!!hot};
+ }
+ if(!x.a&&!x.s)return null;
+ const va=x.a?x.a.v:null,vs=x.s&&x.s.bp!=null?x.s.v:null;
+ x.ag=va==null||vs==null?{c:'mx',t:va==null?'Sin datos de analistas para comparar.':'Sin suficientes opiniones en redes para comparar.'}:
+  va===vs&&va!==0?{c:va>0?'si':'no',t:va>0?'Analistas y redes coinciden: optimismo.':'Analistas y redes coinciden: pesimismo.'}:
+  va*vs<0?{c:'no',t:'Analistas y redes NO coinciden: '+(va>0?'los expertos son optimistas y las redes pesimistas.':'las redes son optimistas y los expertos no.')}:
+  {c:'mx',t:'Opinión dividida: uno de los dos lados es neutral.'};
+ return x;
+}
+const PES={mom:.25,val:.20,cal:.20,vol:.15,ana:.20},FN={mom:'Momentum 12-1',val:'Valoración',cal:'Calidad',vol:'Baja volatilidad',ana:'Analistas'};
+const AVISO='Aviso: es un modelo estadístico con fines educativos, no asesoramiento financiero. Ningún modelo garantiza beneficios y se puede perder dinero.';
+function puntuar(r,F,FP){const w=r.why;
+ if(!F){r.score=0;r.rk=null;r.sig='NEUTRAL';w.push('Sin datos suficientes para puntuarla (falta un año de precios o sus cuentas).');return}
+ r.f=F;r.score=F.nota;r.rk=F.rk;r.sig=F.rk>=85?'COMPRAR':F.rk>=65?'VIGILAR':F.rk<=15?'VENDER':'NEUTRAL';
+ const R=F.raw||{},P=F.f||{},it=[],P1=v=>nf(v*100,0)+' %';
+ const add=(k,txt,sec)=>{const p=P[k];if(p==null||!txt)return;it.push({p,k,t:(p>=60?'A favor':p<=40?'En contra':'Neutral')+' · '+FN[k]+': '+txt+'. Mejor que el '+p+' % '+(sec?'de su sector':'de las empresas')+'.'})};
+ add('mom',R.mom!=null&&FP(R.mom)+' en el último año sin contar el último mes');
+ add('val',[R.pe!=null?(R.pe>0?'PER '+nf(R.pe,1):'en pérdidas'):'',R.fcfy!=null?'caja libre del '+nf(R.fcfy*100,1)+' % de lo que vale':''].filter(Boolean).join(', '),1);
+ add('cal',[R.roe!=null?'rentabilidad sobre fondos propios (ROE) '+P1(R.roe):'',R.mb!=null?'margen bruto '+P1(R.mb):'',R.de!=null?(R.de<0?'fondos propios negativos':R.de<10?'casi sin deuda':'deuda '+nf(R.de/100,1)+' veces sus fondos propios'):''].filter(Boolean).join(', '),1);
+ add('vol',R.vol!=null&&'oscila un '+P1(R.vol)+' al año');
+ add('ana',R.rm!=null&&'recomendación '+nf(R.rm,1)+' de 5 (1 = compra fuerte)'+(R.up!=null?', precio objetivo '+FP(R.up):'')+(R.rev?', '+(R.rev>0?'mejoran':'empeoran')+' opiniones este mes':''));
+ it.sort((a,b)=>Math.abs(b.p-50)*PES[b.k]-Math.abs(a.p-50)*PES[a.k]);for(const x of it)w.push(x.t);
+ if(r.x&&r.x.s&&r.x.s.euf)w.push('Alerta de euforia en redes: cuando todos piensan igual, cuidado.');
+ w.push('Corto plazo (solo informativo, no puntúa): '+(r.tr>0?'tendencia alcista':r.tr<0?'tendencia bajista':'sin tendencia clara')+', RSI '+Math.round(r.rsi)+'.');
+}
+function analizar(data,op,fac){
+ const FE=fac&&fac.e||null;
+ const OP=op&&op.e||{};
  const gen=Date.parse(String(data.generado).slice(0,10)+'T00:00:00Z');const lista=[];
  for(const o of data.empresas){
   const c=o.c.map(Number).slice().reverse(),n=c.length;
@@ -135,26 +187,36 @@ function analizar(data){
   const rsi=l===0?100:100-100/(1+g/l),s10=avg(c.slice(-10)),s20=avg(c.slice(-20)),r20=last/c[Math.max(0,n-21)]-1;
   const tr=last>s20&&s10>s20?1:last<s20&&s10<s20?-1:0;
   const r={t:o.t,n:o.n,s:o.s,p:o.p,d:o.d,c,close:last,last,atr,rsi,s10,s20,r20,tr,score:0,sig:'',why:[],entry:0,stop:0,t1:0};
-  if(o.lp){r.last=+o.lp;r.d=o.lt}lista.push(r)}
+  if(o.lp){r.last=+o.lp;r.d=o.lt}r.x=expertos(OP[o.t],r.last);lista.push(r)}
  const sec={};for(const r of lista)(sec[r.s]=sec[r.s]||[]).push(r);
  const all=avg(lista.map(r=>r.r20));
  const ss=Object.entries(sec).map(([s,a])=>({s,n:a.length,r:avg(a.map(x=>x.r20)),up:a.filter(x=>x.tr>0).length/a.length,nota:NOTAS[s]||''})).sort((a,b)=>b.r-a.r);
  const sm={};for(const x of ss)sm[x.s]=x.r;
  const FP=v=>(v>0?'+':'')+(v*100).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
  for(const r of lista){let s=0;const w=r.why;
+  if(FE)puntuar(r,FE[r.t],FP);else{
   if(r.tr>0){s+=2;w.push('Tendencia alcista: precio sobre su media de 20 sesiones.')}else if(r.tr<0){s-=2;w.push('Tendencia bajista: precio bajo su media de 20 sesiones.')}else w.push('Sin tendencia clara.');
   if(r.r20>0.02){s+=1;w.push('Impulso positivo: '+FP(r.r20)+' en 20 sesiones.')}else if(r.r20<-0.02){s-=1;w.push('Impulso negativo: '+FP(r.r20)+' en 20 sesiones.')}
   const rs=Math.round(r.rsi);
   if(r.rsi<30){s+=1;w.push('RSI '+rs+': sobreventa, posible rebote.')}else if(r.rsi>70){s-=1;w.push('RSI '+rs+': sobrecompra, riesgo de recogida de beneficios.')}else if(r.tr>0&&r.rsi>=45&&r.rsi<=62){s+=1;w.push('RSI '+rs+': subida sin calentamiento.')}
   if(r.tr>0&&r.close<=r.s10*1.01){s+=1;w.push('Retroceso hasta su media de 10: buen punto de entrada.')}
   const dd=sm[r.s]-all;if(dd>0.01){s+=1;w.push('Su sector va mejor que la media.')}else if(dd<-0.01){s-=1;w.push('Su sector va peor que la media.')}
-  r.score=s;r.sig=s>=3?'COMPRAR':s>=1?'VIGILAR':s<=-2?'VENDER':'NEUTRAL';
+  const X=r.x;
+  if(X&&X.a){const ax=X.a,o=ax.up!=null?', precio objetivo '+FP(ax.up):'';
+   if(ax.v>0){s+=1;w.push('Analistas a favor: '+(ax.buyPct!=null?Math.round(ax.buyPct*100)+' % recomienda comprar':'recomendación media de compra')+o+'.')}
+   else if(ax.v<0){s-=1;w.push('Analistas en contra: recomendación media floja'+o+'.')}
+   else w.push('Analistas neutrales'+o+'.');
+   if(ax.net<=-3)w.push('Ojo: en el último mes los analistas están recortando recomendaciones u objetivos.');else if(ax.net>=3)w.push('En el último mes los analistas están mejorando recomendaciones u objetivos.')}
+  if(X&&X.s){if(X.s.euf){s-=1;w.push('Alerta de euforia en redes: cuando todos piensan igual, cuidado.')}
+   else if(X.s.v>0)w.push('Redes optimistas: '+X.s.pts+' % de mensajes alcistas.');else if(X.s.v<0)w.push('Redes pesimistas: solo '+X.s.pts+' % de mensajes alcistas.')}
+  r.score=s;r.sig=s>=3?'COMPRAR':s>=1?'VIGILAR':s<=-2?'VENDER':'NEUTRAL'}
   r.entry=r.tr>0?Math.max(Math.min(r.close,r.s10),r.close-r.atr):r.close;r.stop=r.entry-2*r.atr;r.t1=r.entry+3*r.atr}
  const lastd=lista.map(r=>String(r.d).slice(0,10)).sort().pop();
  const cand=lista.filter(r=>r.sig==='COMPRAR'||r.sig==='VIGILAR'),ord=(a,b)=>b.score-a.score||Math.abs(a.rsi-55)-Math.abs(b.rsi-55);
+ if(FE)cand.splice(0,cand.length,...cand.filter(r=>r.sig==='COMPRAR'));
  const recs=[...cand.filter(r=>String(r.d).startsWith(lastd)).sort(ord),...cand.filter(r=>!String(r.d).startsWith(lastd)).sort(ord)].slice(0,5);
  const by={};for(const r of lista)by[r.t]=r;
- return{lista,recs,sec:ss,all,by,fx:data.fx,generado:data.generado,total:data.empresas.length};
+ return{lista,recs,sec:ss,all,by,fx:data.fx,generado:data.generado,total:data.empresas.length,opgen:op&&op.generado,fgen:fac&&fac.generado,bt:fac&&fac.bt,modelo:!!FE};
 }
 function tamano(r){let risk=r.entry-r.stop;if(risk<=0)risk=r.entry*0.02;return Math.max(1,Math.floor(Math.min(CAP*0.01/risk,CAP*0.2*FX()/r.entry)))}
 function precio(t){return A&&A.by[t]?A.by[t].last:null}
@@ -176,7 +238,8 @@ const R4=v=>Math.round(v*1e4)/1e4;
 function estado(){
  let gen='';if(A){const d=new Date(A.generado),p=n=>String(n).padStart(2,'0');if(!isNaN(d))gen=p(d.getDate())+'/'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes())}
  return{ok:true,gen,fx:FX(),cap:CAP,ib:IBM,vivo:false,bajando:false,cash:S.cash,res:reservado(),total:valorTotal(),ultimo:ULT,
-  recs:A?A.recs.map(r=>r.t):[],emp:A?A.lista.map(r=>({t:r.t,n:r.n,s:r.s,p:r.p,d:String(r.d),last:r.last,close:r.close,r20:r.r20,rsi:r.rsi,tr:r.tr,sig:r.sig,score:r.score,entry:r.entry,stop:r.stop,t1:r.t1,why:r.why,c:r.c.slice(-30),q:tamano(r)})):[],
+  recs:A?A.recs.map(r=>r.t):[],emp:A?A.lista.map(r=>({t:r.t,n:r.n,s:r.s,p:r.p,d:String(r.d),last:r.last,close:r.close,r20:r.r20,rsi:r.rsi,tr:r.tr,sig:r.sig,score:r.score,entry:r.entry,stop:r.stop,t1:r.t1,why:r.why,x:r.x,f:r.f,rk:r.rk,c:r.c.slice(-30),q:tamano(r)})):[],
+  modelo:A?A.modelo:false,fgen:A?A.fgen:null,bt:A?A.bt:null,nfac:A?A.lista.filter(r=>r.rk!=null).length:0,
   sec:A?A.sec:[],all:A?A.all:0,pos:S.pos,pend:S.pend,hist:S.hist.slice(0,60)}}
 function ok(msg,ib){ULT=msg;guardarS();return{ok:true,msg,ib}}
 function accion(path,b){const fx=FX();
@@ -204,7 +267,11 @@ async function load(){
  let data=null;
  try{const r=await fetch('datos.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();try{localStorage.setItem('broker-datos',JSON.stringify(data))}catch(e){}fallos=0}
  catch(e){fallos++;try{data=JSON.parse(localStorage.getItem('broker-datos'))}catch(_){}}
- if(data){RAW=data;A=analizar(RAW)}
+ try{const r=await fetch('opiniones.json?'+Date.now(),{cache:'no-store'});if(r.ok){OPI=await r.json();try{localStorage.setItem('broker-opi',JSON.stringify(OPI))}catch(e){}}}catch(e){}
+ if(!OPI)try{OPI=JSON.parse(localStorage.getItem('broker-opi'))}catch(_){}
+ try{const r=await fetch('factores.json?'+Date.now(),{cache:'no-store'});if(r.ok){FAC=await r.json();try{localStorage.setItem('broker-fac',JSON.stringify(FAC))}catch(e){}}}catch(e){}
+ if(!FAC)try{FAC=JSON.parse(localStorage.getItem('broker-fac'))}catch(_){}
+ if(data){RAW=data;A=analizar(RAW,OPI,FAC)}
  if(!S){S=cargarS();if(!S){D=null;bienvenida();schedule();return}}
  if(A){const m=ejecutarOrdenes();if(m.length)toast(m.join(' · '))}
  D=estado();render();if(fallos)conn('off');schedule();
@@ -255,18 +322,18 @@ function spark(c,e){
 function vHoy(){
  const rs=D.recs.map(emp).filter(Boolean);
  if(!rs.length)return '<h2>Las 5 de hoy</h2><div class="card empty">Hoy ninguna empresa cumple las condiciones de compra. No operar también es una decisión.</div>';
- return '<h2>Las 5 de hoy</h2><p class="note">Válidas hasta el próximo cierre. Al comprar quedan puestas la orden de venta y el stop.</p>'+rs.map((e,i)=>'<div class="card"><div class="ct"><div><b>'+(i+1)+'. '+esc(e.n)+'</b><div class="tk">'+esc(e.t)+' · '+esc(e.s)+'</div></div><div class="num"><span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span><div class="tk">'+usd(e.last)+'</div></div></div>'+spark(e.c,e)+
+ return '<h2>Las 5 de hoy</h2><p class="note">'+(D.modelo?'Las 5 con mejor nota del modelo de 5 factores (momentum, valoración, calidad, baja volatilidad y analistas). <button class="lnk" data-met="1">¿En qué se basa?</button>':'Válidas hasta el próximo cierre.')+' Al comprar quedan puestas la orden de venta y el stop.</p><p class="aviso">'+AVISO+'</p>'+rs.map((e,i)=>'<div class="card"><div class="ct"><div><b>'+(i+1)+'. '+esc(e.n)+'</b><div class="tk">'+esc(e.t)+' · '+esc(e.s)+'</div></div><div class="num"><span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span><div class="tk">'+usd(e.last)+'</div></div></div>'+spark(e.c,e)+
  '<div class="ord"><span>Comprar '+e.q+' acc. a</span><span class="num">'+usd(e.entry)+'</span><span class="pos">Orden de venta</span><span class="num pos">'+usd(e.t1)+' ('+pct(e.t1/e.entry-1)+')</span><span class="neg">Stop</span><span class="num neg">'+usd(e.stop)+' ('+pct(e.stop/e.entry-1)+')</span></div>'+
- '<ul class="why">'+e.why.slice(0,3).map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul><button class="btn buy" data-buy="'+esc(e.t)+'">Comprar</button></div>').join('');
+ resExp(e)+(e.rk!=null?'<div class="tk" style="margin-top:6px">Nota del modelo: <b>'+nf(e.score,0)+'/100</b> · mejor que el '+nf(e.rk,0)+' % de las empresas</div>':'')+'<ul class="why">'+e.why.slice(0,3).map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul><button class="btn buy" data-buy="'+esc(e.t)+'">Comprar</button></div>').join('');
 }
 function senList(){
  const s=q.trim().toLowerCase();
  const rows=D.emp.filter(e=>(filt==='Todas'||e.sig===filt)&&(!s||(e.n+' '+e.t).toLowerCase().includes(s))).sort((a,b)=>b.score-a.score);
- return rows.map(e=>'<button class="it" data-det="'+esc(e.t)+'"><span class="nm">'+esc(e.n)+'</span><span class="num">'+usd(e.last)+'</span><span class="tk">'+esc(e.t)+' · '+esc(e.s)+'</span><span class="num"><span class="tk '+cls(e.r20)+'">'+pct(e.r20)+'</span> <span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span></span></button>').join('')||'<div class="empty">Ninguna empresa con ese filtro.</div>';
+ return rows.map(e=>'<button class="it" data-det="'+esc(e.t)+'"><span class="nm">'+esc(e.n)+'</span><span class="num">'+usd(e.last)+'</span><span class="tk">'+esc(e.t)+' · '+esc(e.s)+'</span><span class="num">'+(e.rk!=null?'<span class="tk">'+nf(e.score,0)+'/100</span>':'<span class="tk '+cls(e.r20)+'">'+pct(e.r20)+'</span>')+' <span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span></span></button>').join('')||'<div class="empty">Ninguna empresa con ese filtro.</div>';
 }
 function vSen(){
  const c={};for(const e of D.emp)c[e.sig]=(c[e.sig]||0)+1;
- return '<h2>Señales</h2><p class="note">'+D.emp.length+' empresas al día: '+(c.COMPRAR||0)+' comprar, '+(c.VIGILAR||0)+' vigilar, '+(c.VENDER||0)+' vender. Toca una para ver el detalle.</p>'+
+ return '<h2>Señales</h2><p class="note">'+D.emp.length+' empresas al día: '+(c.COMPRAR||0)+' comprar, '+(c.VIGILAR||0)+' vigilar, '+(c.VENDER||0)+' vender. Toca una para ver el detalle.'+(D.modelo?' Ordenadas por la nota del modelo de factores. <button class="lnk" data-met="1">¿En qué se basa?</button>':'')+'</p>'+
  '<input type="search" id="bus" placeholder="Buscar empresa o ticker" autocomplete="off"><div class="chips">'+['Todas','COMPRAR','VIGILAR','NEUTRAL','VENDER'].map(f=>'<button class="chip'+(f===filt?' on':'')+'" data-f="'+f+'">'+f+'</button>').join('')+'</div>'+
  '<div class="card list" id="slist">'+senList()+'</div>';
 }
@@ -297,7 +364,65 @@ function detail(t){
  open('<div class="ct"><div><b style="font-size:20px">'+esc(e.n)+'</b><div class="tk">'+esc(e.t)+' · '+esc(e.s)+' · '+esc(e.p)+'</div></div><span class="tag '+esc(e.sig)+'">'+esc(e.sig)+'</span></div><div class="card" style="margin-top:12px">'+spark(e.c,e)+
  '<div class="ord"><span>Último precio</span><span class="num">'+usd(e.last)+'</span><span class="tk">Dato</span><span class="num tk">'+esc(e.d)+'</span><span>20 sesiones</span><span class="num '+cls(e.r20)+'">'+pct(e.r20)+'</span><span>RSI</span><span class="num">'+nf(e.rsi,0)+'</span>'+
  (b?'<span>Entrada recomendada</span><span class="num">'+usd(e.entry)+'</span><span class="pos">Orden de venta</span><span class="num pos">'+usd(e.t1)+'</span><span class="neg">Stop</span><span class="num neg">'+usd(e.stop)+'</span>':'')+'</div><ul class="why">'+e.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>'+
+ fichaFac(e)+fichaExp(e)+
  (e.sig==='VENDER'?'<p class="note">Señal de VENDER: no se recomienda comprarla.</p>':'<button class="btn buy" data-buy="'+esc(e.t)+'">Comprar</button>')+'<button class="btn" data-close="1">Cerrar</button>');
+}
+function fichaFac(e){
+ if(!D.modelo)return '';
+ if(!e.f)return '<div class="card exp"><h3>Nota del modelo</h3><p class="note" style="margin:0">Sin datos suficientes para puntuarla.</p></div>';
+ const F=e.f.f||{};
+ return '<div class="card exp"><div class="ct"><h3>Por qué tiene esta nota</h3><span class="num"><b>'+nf(e.score,0)+'</b><span class="tk">/100</span></span></div><div class="tk">Mejor que el '+nf(e.rk,0)+' % de las '+D.nfac+' empresas analizadas. COMPRAR = 15 % mejor; VENDER = 15 % peor.</div>'+
+ Object.keys(PES).map(k=>{const p=F[k];return '<div class="fr"><span>'+FN[k]+' <span class="tk">('+Math.round(PES[k]*100)+' %)</span></span><span class="fb">'+(p!=null?'<i style="width:'+p+'%;background:'+(p>=60?'var(--g)':p<=40?'var(--r)':'#9aa4ad')+'"></i>':'')+'</span><span class="num">'+(p!=null?p:'—')+'</span></div>'}).join('')+
+ '<p class="note" style="margin:6px 0 0">Cada barra es un percentil: 100 = la mejor del grupo en ese factor, 0 = la peor. Valoración y calidad se comparan con su sector. <button class="lnk" data-met="1">¿En qué se basa?</button></p><p class="aviso">'+AVISO+'</p></div>';
+}
+function svgBt(b){const S=b.serie,W=320,H=140,all=[...S.e,...S.w,...S.s].map(Math.log),mn=Math.min(...all),mx=Math.max(...all),n=S.f.length;
+ const pl=(a,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2" vector-effect="non-scaling-stroke" points="'+a.map((v,i)=>(i*W/(n-1)).toFixed(1)+','+(H-(Math.log(v)-mn)/(mx-mn||1)*H).toFixed(1)).join(' ')+'"/>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="width:100%;height:150px">'+pl(S.s,'#9aa4ad')+pl(S.w,'#d9a400')+pl(S.e,'#0b7a3b')+'</svg><div class="tk"><b style="color:#0b7a3b">━ Modelo (20 % mejor)</b> · <b style="color:#d9a400">━ Todas por igual</b> · <b style="color:#9aa4ad">━ S&amp;P 500</b> · '+esc(S.f[0])+' a '+esc(S.f[n-1])+', escala logarítmica</div>'}
+function metodo(){
+ const b=D.bt,P1=v=>pct(v),row=(t,x)=>'<tr><td>'+t+'</td><td class="'+cls(x.cagr)+'">'+P1(x.cagr)+'</td><td>'+nf(x.vol*100,0)+' %</td><td class="neg">'+nf(x.dd*100,0)+' %</td><td>'+nf(x.sharpe,2)+'</td></tr>';
+ let h='<b style="font-size:20px">Cómo se elige cada valor</b><p class="aviso">'+AVISO+'</p>'+
+ '<p class="note">Cada día, tras el cierre, se puntúan las '+D.nfac+' empresas con cinco factores que la investigación académica ha relacionado con rentabilidades futuras mejores que la media durante décadas y en muchos mercados. Cada dato se convierte en un percentil (0 a 100) y la nota es la media ponderada. Las 15 % mejores son COMPRAR, las siguientes 20 % VIGILAR y las 15 % peores VENDER.</p>'+
+ '<div class="card"><ul class="why" style="margin:0">'+
+ '<li><b>Momentum 12-1 (25 %)</b>: subida del último año sin contar el último mes. Las que más han subido tienden a seguir haciéndolo unos meses (Jegadeesh y Titman, 1993; Carhart, 1997).</li>'+
+ '<li><b>Valoración (20 %)</b>: 1/PER y caja libre frente a lo que vale la empresa, comparada con su sector. Las baratas han rendido más a largo plazo (Fama y French, 1992), aunque con años muy malos.</li>'+
+ '<li><b>Calidad (20 %)</b>: ROE, margen bruto y poca deuda, frente a su sector (Novy-Marx, 2013; Asness, Frazzini y Pedersen, «Quality minus junk», 2019).</li>'+
+ '<li><b>Baja volatilidad (15 %)</b>: las acciones más tranquilas han dado parecida rentabilidad con menos sustos (Ang y otros, 2006; Frazzini y Pedersen, 2014).</li>'+
+ '<li><b>Analistas (20 %)</b>: sobre todo si mejoran o empeoran su opinión en el último mes, más el precio objetivo y la recomendación media (Womack, 1996; Chan, Jegadeesh y Lakonishok, 1996).</li></ul></div>';
+ if(b){h+='<h2>¿Cómo habría funcionado?</h2><p class="note">Backtest de '+b.meses+' meses ('+esc(b.desde)+' a '+esc(b.hasta)+'): cada mes se compran por igual las '+b.n+' empresas con mejor nota de <b>precio</b> (momentum y baja volatilidad) y se mantienen un mes, descontando 0,1 % por operación.</p><div class="card">'+svgBt(b)+
+  '<table class="bt"><tr><th></th><th>Al año</th><th>Oscila</th><th>Peor caída</th><th>Sharpe</th></tr>'+row('Modelo (precio)',b.est)+row('Solo momentum',b.mom)+(b.peor?row('20 % peor nota',b.peor):'')+row('Todas por igual',b.ew)+row('S&amp;P 500',b.spy)+'</table>'+
+  '<p class="note" style="margin:8px 0 0">El modelo batió a «todas por igual» en el '+nf(b.gana_ew*100,0)+' % de los meses.</p>'+
+  '<table class="bt"><tr><th>Año</th><th>Modelo</th><th>Todas</th><th>S&amp;P 500</th></tr>'+b.anos.map(a=>'<tr><td>'+esc(a.a)+'</td><td class="'+cls(a.e)+'">'+P1(a.e)+'</td><td class="'+cls(a.w)+'">'+P1(a.w)+'</td><td class="'+cls(a.s)+'">'+P1(a.s)+'</td></tr>').join('')+'</table></div>'+
+  '<p class="note"><b>Límites honestos de esta prueba.</b> Usa las empresas que hoy están en la lista, que son grandes precisamente porque les fue bien: eso infla todas las cifras (sesgo de supervivencia), así que fíjate en la comparación entre líneas, no en el número absoluto. Solo se prueban los factores de precio, porque no hay datos históricos gratuitos de cuentas ni de analistas. No incluye impuestos, el cambio euro/dólar ni las órdenes de venta y stop de la app. Rentabilidades pasadas no garantizan rentabilidades futuras.</p>'}
+ else h+='<p class="note">El backtest aparecerá tras la próxima actualización diaria.</p>';
+ if(D.fgen)h+='<p class="tk">Nota calculada el '+esc(String(D.fgen).slice(0,10))+'.</p>';
+ open(h+'<button class="btn" data-close="1">Cerrar</button>')}
+function fch(f){return f?String(f).slice(8,10)+'/'+String(f).slice(5,7):''}
+function resExp(e){const X=e.x;if(!X)return'';const p=[];
+ if(X.a)p.push('Analistas: <b class="'+(X.a.v>0?'pos':X.a.v<0?'neg':'')+'">'+(X.a.v>0?'a favor':X.a.v<0?'en contra':'neutral')+'</b>'+(X.a.up!=null?' ('+pct(X.a.up)+')':''));
+ if(X.s&&X.s.pts!=null)p.push('Redes: <b class="'+(X.s.v>0?'pos':X.s.v<0?'neg':'')+'">'+X.s.pts+' % alcista</b>'+(X.s.euf?' ⚠️':''));
+ return p.length?'<div class="tk" style="margin-top:6px">'+p.join(' · ')+'</div>':''}
+function fichaExp(e){
+ const X=e.x;
+ if(!X)return '<div class="card exp"><h3>Qué dicen los expertos</h3><p class="note" style="margin:0">Aún no hay opiniones descargadas para esta empresa. Se actualizan una vez al día tras el cierre.</p></div>';
+ let h='<div class="card exp"><div class="ct"><h3>Analistas profesionales</h3>'+(X.a?'<span class="num"><b>'+X.a.pts+'</b><span class="tk">/100</span></span>':'')+'</div>';
+ if(X.a){const a=X.a,K=['Compra fuerte','Compra','Mantener','Venta','Venta fuerte'],C=['#0b7a3b','#3ad07a','#9aa4ad','#ff8a80','#c81d12'];
+  const txt=a.m<=1.5?'Compra fuerte':a.m<=2.2?'Compra':a.m<3.3?'Mantener':a.m<4?'Venta':'Venta fuerte';
+  h+='<div class="ord"><span>Recomendación media</span><span class="num">'+txt+' ('+nf(a.m,1)+' de 5)</span><span>Analistas que la siguen</span><span class="num">'+a.n+'</span>'+
+  (a.tg?'<span>Precio objetivo medio</span><span class="num '+cls(a.up)+'">'+usd(a.tg)+' ('+pct(a.up)+')</span>':'')+
+  (a.tl&&a.th?'<span class="tk">Rango de objetivos</span><span class="num tk">'+usd(a.tl)+' – '+usd(a.th)+'</span>':'')+'</div>';
+  if(a.d)h+='<div class="dist">'+a.d.map((v,i)=>v?'<i style="width:'+(v/a.tot*100)+'%;background:'+C[i]+'"></i>':'').join('')+'</div><div class="tk">'+a.d.map((v,i)=>v?v+' '+K[i].toLowerCase():'').filter(Boolean).join(' · ')+'</div>';
+  const rv=a.rv;if(rv&&(rv.up||rv.down||rv.pt_up||rv.pt_down))h+='<p class="note" style="margin:8px 0 0">Último mes: '+[rv.up&&rv.up+' mejoran la recomendación',rv.down&&rv.down+' la empeoran',rv.pt_up&&rv.pt_up+' suben el precio objetivo',rv.pt_down&&rv.pt_down+' lo bajan'].filter(Boolean).join(', ')+'.</p>';
+  else h+='<p class="note" style="margin:8px 0 0">Sin cambios de recomendación en el último mes.</p>';
+  if(rv&&rv.ult&&rv.ult.length)h+='<ul class="why">'+rv.ult.map(u=>'<li>'+(u.a==='up'?'▲ ':u.a==='down'?'▼ ':'')+esc(fch(u.f))+' · '+esc(u.firm)+': '+esc(u.to)+(u.pt?' (objetivo '+usd(u.pt)+')':'')+'</li>').join('')+'</ul>';
+ }else h+='<p class="note" style="margin:0">Pocos analistas siguen esta empresa o no hay datos.</p>';
+ h+='<div class="ct"><h3>Redes sociales</h3>'+(X.s&&X.s.pts!=null?'<span class="num"><b>'+X.s.pts+'</b><span class="tk">/100</span></span>':'')+'</div>';
+ if(X.s){const s=X.s;h+='<div class="ord">'+(s.bp!=null?'<span>StockTwits: mensajes alcistas</span><span class="num '+(s.v>0?'pos':s.v<0?'neg':'')+'">'+s.pts+' % de '+s.nt+'</span>':'<span>StockTwits</span><span class="num tk">pocas opiniones</span>')+
+  (s.r?'<span>Menciones en Reddit (24 h)</span><span class="num">'+s.r.men+' <span class="tk">(antes '+s.r.men24+')</span></span><span class="tk">Puesto entre lo más comentado</span><span class="num tk">nº '+s.r.rank+'</span>':'<span>Reddit</span><span class="num tk">apenas se comenta</span>')+'</div>';
+  if(s.euf)h+='<div class="alert">⚠️ Euforia: '+(s.hot?'las menciones se han disparado en un día. ':'casi todos los mensajes son alcistas. ')+'Cuando todo el mundo piensa igual, el precio suele estar ya inflado.</div>';
+ }else h+='<p class="note" style="margin:0">Sin actividad destacable en redes.</p>';
+ h+='<div class="ag '+X.ag.c+'">'+esc(X.ag.t)+'</div>';
+ h+='<p class="note" style="margin:10px 0 0">Analistas: Yahoo Finance. Redes: StockTwits y Reddit (ApeWisdom). Datos del '+esc(fch((X.a&&X.a.f)||(X.s&&X.s.f)))+'. Ayudan a decidir, pero no garantizan aciertos: los analistas también se equivocan y en redes se copian unos a otros.</p></div>';
+ return h;
 }
 function buy(t){
  const e=emp(t);if(!e)return;
@@ -320,6 +445,7 @@ document.addEventListener('click',e=>{
  if(d.v){view=d.v;try{localStorage.setItem('broker-v',view)}catch(_){};if(D)render();scrollTo(0,0)}
  else if(d.f){filt=d.f;render()}
  else if(d.det)detail(d.det);
+ else if(d.met)metodo();
  else if(d.buy)buy(d.buy);
  else if(d.close)close();
  else if(d.q){const i=$('qn');i.value=Math.max(1,(parseInt(i.value)||0)+ +d.q);i.oninput()}

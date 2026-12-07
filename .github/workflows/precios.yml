@@ -27,15 +27,26 @@ jobs:
       - name: Descargar precios
         if: github.event_name != 'push'
         run: python precios.py
+      - name: Opiniones de analistas y redes (una vez al día tras el cierre, o a mano)
+        if: github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        timeout-minutes: 30
+        run: pip install -q yfinance && python opiniones.py
+      - name: Puntuación por factores y backtest (una vez al día tras el cierre, o a mano)
+        if: github.event.schedule == '30 22 * * 1-5' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: pip install -q yfinance pandas numpy && python factores.py
       - name: Guardar precios
         if: github.event_name != 'push'
         run: |
           git config user.name "broker-bot"
           git config user.email "broker-bot@users.noreply.github.com"
           git add datos.json
+          git add opiniones.json factores.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Precios $(date -u +%Y-%m-%dT%H:%MZ)" && git push)
       - name: Preparar web
-        run: mkdir _site && cp index.html datos.json manifest.json icono.png _site/
+        run: mkdir _site && cp index.html datos.json manifest.json icono.png _site/ && (cp opiniones.json _site/ 2>/dev/null || true) && (cp factores.json _site/ 2>/dev/null || true)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
