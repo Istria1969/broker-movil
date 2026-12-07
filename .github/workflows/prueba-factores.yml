@@ -2,6 +2,8 @@ name: Prueba factores (temporal)
 on:
   push:
     branches: [claude/project-thread-sf1oft]
+permissions:
+  contents: write
 jobs:
   prueba:
     runs-on: ubuntu-latest
@@ -10,10 +12,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q yfinance pandas numpy && python opiniones.py && python factores.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: factores
-          path: |
-            factores.json
-            opiniones.json
+      - run: pip install -q yfinance pandas numpy && python factores.py
+      - run: |
+          git config user.name "broker-bot"
+          git config user.email "broker-bot@users.noreply.github.com"
+          git add factores.json
+          git commit -m "Factores de prueba [skip ci]" && git push

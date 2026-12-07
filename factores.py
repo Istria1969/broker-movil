@@ -91,7 +91,7 @@ def backtest(tks):
     mom = d.shift(1) / d.shift(12) - 1
     vol = ret.rolling(12, min_periods=10).std()
     wm, wv = PESOS['mom'], PESOS['vol']
-    fechas, est, ew, sp, solo_mom = [], [1.0], [1.0], [1.0], [1.0]
+    fechas, est, ew, sp, solo_mom, peor = [], [1.0], [1.0], [1.0], [1.0], [1.0]
     prev = set(); prev_m = set(); n_hold = []
     for k in range(13, len(d) - 1):
         f = d.index[k]
@@ -101,11 +101,13 @@ def backtest(tks):
         if not fechas: fechas.append(f.strftime('%Y-%m'))
         nota = (pctl(m[ok]) * wm + pctl(v[ok], False) * wv) / (wm + wv)
         top = set(nota.sort_values(ascending=False).index[:max(5, int(ok.sum() * 0.2))])
+        bot = list(nota.sort_values().index[:len(top)])
         topm = set(pctl(m[ok]).sort_values(ascending=False).index[:len(top)])
         r1 = ret.iloc[k + 1]
         coste = lambda nuevo, viejo: 0.001 * 2 * (len(nuevo - viejo) / len(nuevo)) if viejo else 0.001
         est.append(est[-1] * (1 + r1[list(top)].mean() - coste(top, prev)))
         solo_mom.append(solo_mom[-1] * (1 + r1[list(topm)].mean() - coste(topm, prev_m)))
+        peor.append(peor[-1] * (1 + r1[bot].mean()))
         ew.append(ew[-1] * (1 + r1[ok].mean()))
         sp.append(sp[-1] * (spy.iloc[k + 1] / spy.iloc[k]))
         fechas.append(d.index[k + 1].strftime('%Y-%m'))
@@ -129,7 +131,7 @@ def backtest(tks):
         if i1 == i0: continue
         por_ano.append({'a': a, 'e': round(e[i1] / e[i0] - 1, 4), 'w': round(w[i1] / w[i0] - 1, 4), 's': round(s[i1] / s[i0] - 1, 4)})
     return {'desde': fechas[0], 'hasta': fechas[-1], 'meses': len(fechas) - 1, 'n': int(np.mean(n_hold)),
-            'universo': len(tks), 'est': stats(est), 'mom': stats(solo_mom), 'ew': stats(ew), 'spy': stats(sp),
+            'universo': len(tks), 'est': stats(est), 'mom': stats(solo_mom), 'peor': stats(peor), 'ew': stats(ew), 'spy': stats(sp),
             'gana_ew': round(float((re_ > rw).mean()), 3), 'anos': por_ano,
             'serie': {'f': fechas, 'e': [round(x, 4) for x in est], 'w': [round(x, 4) for x in ew], 's': [round(x, 4) for x in sp]}}
 
